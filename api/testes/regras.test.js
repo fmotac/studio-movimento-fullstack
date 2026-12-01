@@ -12,11 +12,9 @@ test('com a turma cheia, vai para a lista de espera', () => {
 })
 
 test('cancelar 3 horas antes é permitido', () => {
-  const agora = new Date('2026-12-02T07:00:00')
-  assert.equal(podeCancelar('2026-12-02 10:00:00', agora), true)
+  assert.equal(podeCancelar('2026-12-02 10:00:00', '2026-12-02 07:00:00'), true)
 })
 
 test('cancelar 1 hora antes é bloqueado', () => {
-  const agora = new Date('2026-12-02T09:00:00')
-  assert.equal(podeCancelar('2026-12-02 10:00:00', agora), false)
+  assert.equal(podeCancelar('2026-12-02 10:00:00', '2026-12-02 09:00:00'), false)
 })

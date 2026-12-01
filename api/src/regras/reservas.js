@@ -1,6 +1,7 @@
 // Regras de negócio do Studio Movimento
 import { db } from '../db/conexao.js'
 import { ErroApp } from '../middlewares/erros.js'
+import { agora, minutosEntre } from '../horario.js'
 
 export const HORAS_MINIMAS_CANCELAMENTO = 2
 
@@ -9,9 +10,8 @@ export function decidirStatus(confirmadas, vagas) {
   return confirmadas < vagas ? 'confirmada' : 'espera'
 }
 
-export function podeCancelar(dataHoraAula, agora = new Date()) {
-  const aula = new Date(String(dataHoraAula).replace(' ', 'T'))
-  return aula - agora >= HORAS_MINIMAS_CANCELAMENTO * 60 * 60 * 1000
+export function podeCancelar(dataHoraAula, momento = agora()) {
+  return minutosEntre(momento, dataHoraAula) >= HORAS_MINIMAS_CANCELAMENTO * 60
 }
 
 export async function reservar(aulaId, usuarioId) {
@@ -21,7 +21,7 @@ export async function reservar(aulaId, usuarioId) {
     // FOR UPDATE trava a aula até o fim: duas pessoas não pegam a última vaga juntas
     const [[aula]] = await conexao.query('SELECT * FROM aulas WHERE id = ? FOR UPDATE', [aulaId])
     if (!aula) throw new ErroApp(404, 'Aula não encontrada.')
-    if (new Date(aula.data_hora.replace(' ', 'T')) < new Date()) throw new ErroApp(400, 'Esta aula já aconteceu.')
+    if (minutosEntre(agora(), aula.data_hora) < 0) throw new ErroApp(400, 'Esta aula já aconteceu.')
 
     const [[jaTem]] = await conexao.query('SELECT id FROM reservas WHERE aula_id = ? AND usuario_id = ?', [aulaId, usuarioId])
     if (jaTem) throw new ErroApp(409, 'Você já tem reserva nesta aula.')

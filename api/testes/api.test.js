@@ -49,9 +49,7 @@ test('aula com 1 vaga: o segundo aluno vai para a espera e sobe quando o primeir
 })
 
 test('cancelamento em cima da hora é bloqueado', async () => {
-  const daqui1h = new Date(Date.now() + 60 * 60 * 1000)
-  const p = (n) => String(n).padStart(2, '0')
-  const dh = `${daqui1h.getFullYear()}-${p(daqui1h.getMonth() + 1)}-${p(daqui1h.getDate())}T${p(daqui1h.getHours())}:${p(daqui1h.getMinutes())}`
+  const dh = new Date(Date.now() + 60 * 60 * 1000).toLocaleString('sv-SE', { timeZone: 'America/Sao_Paulo' }).slice(0, 16).replace(' ', 'T')
   const nova = await request(app).post('/api/aulas').set('Authorization', `Bearer ${admin}`).send({ nome: 'Yoga relâmpago', data_hora: dh, vagas: 5 })
   const r = await request(app).post(`/api/aulas/${nova.body.id}/reservar`).set('Authorization', `Bearer ${lucas}`)
   const c = await request(app).delete(`/api/reservas/${r.body.id}`).set('Authorization', `Bearer ${lucas}`)

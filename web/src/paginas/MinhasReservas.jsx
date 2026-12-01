@@ -30,7 +30,7 @@ export default function MinhasReservas() {
           <li key={r.id} className="cartao linha">
             <div>
               <strong>{r.nome}</strong>
-              <span>{formatarData(r.data_hora)} · Prof. {r.professor}</span>
+              <span>{formatarData(r.data_hora)} · Prof. {r.professor || 'a definir'}</span>
             </div>
             <span className={r.status === 'confirmada' ? 'selo' : 'selo espera'}>{r.status === 'confirmada' ? 'Confirmada' : 'Na espera'}</span>
             <button className="botao secundario" onClick={() => cancelar(r)}>Cancelar</button>

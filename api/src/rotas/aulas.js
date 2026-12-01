@@ -1,5 +1,6 @@
 import { Router } from 'express'
 import { db } from '../db/conexao.js'
+import { agora } from '../horario.js'
 import { ErroApp } from '../middlewares/erros.js'
 import { exigeLogin, exigePerfil } from '../middlewares/auth.js'
 import { validarAula } from '../validacao.js'
@@ -15,7 +16,7 @@ const LISTA = `
 
 // Listar (público): próximas aulas
 rotasAulas.get('/', async (req, res) => {
-  const [aulas] = await db.query(`${LISTA} WHERE a.data_hora >= NOW() ORDER BY a.data_hora`)
+  const [aulas] = await db.query(`${LISTA} WHERE a.data_hora >= ? ORDER BY a.data_hora`, [agora()])
   res.json(aulas)
 })
 

@@ -45,6 +45,6 @@ cd api && npm test        # 10 testes: login, perfis, vagas, espera e cancelamen
 ## Publicação
 
 - **Front-end:** Vercel, com a pasta raiz `web` e a variável `VITE_API_URL`.
-- **API:** Render, com a pasta raiz `api`, `npm install` e `npm start`, e as variáveis `DB_CLIENTE=postgres`, `DATABASE_URL`, `JWT_SEGREDO`, `FRONT_URL` e `TZ=America/Sao_Paulo`.
+- **API:** Render, com a pasta raiz `api`, `npm install` e `npm start`, e as variáveis `DB_CLIENTE=postgres`, `DATABASE_URL`, `JWT_SEGREDO` e `FRONT_URL`. Os horários seguem sempre o fuso de Brasília (api/src/horario.js).
 
 > Nunca envie o arquivo `.env` para o GitHub: ele guarda senhas. O `.gitignore` já cuida disso.
