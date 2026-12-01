@@ -34,7 +34,7 @@ Usuários de teste (senha `studio123`): `admin@studio.com`, `diego@studio.com` (
 1. Crie um projeto no Supabase.
 2. No **SQL Editor**, cole o arquivo `api/src/db/supabase.sql` e clique em **Run**.
 3. Em **Connect › Session pooler**, copie a URL de conexão.
-4. No `api/.env`, use `DB_CLIENTE=postgres` e `DATABASE_URL=` com a URL copiada (troque `[YOUR-PASSWORD]` pela senha do banco).
+4. No `api/.env`, use `DB_CLIENTE=postgres` e `DATABASE_URL=` com a URL copiada (troque `[YOUR-DATABASE-PASSWORD]` pela senha do banco).
 
 ## Testes
 
