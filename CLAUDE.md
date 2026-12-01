@@ -3,7 +3,8 @@
 ## Stack
 - web/: React 19 + Vite + React Router (front-end)
 - api/: Node.js + Express 5 (back-end), JWT para login, bcryptjs para senhas
-- Banco: MySQL 8 (mysql2). Alternativa: Supabase (PostgreSQL)
+- Banco: MySQL 8 (mysql2) ou PostgreSQL/Supabase (pg), escolhido por DB_CLIENTE no .env
+- api/src/db/conexao.js deixa as consultas iguais nos dois bancos (sempre ? nos valores)
 
 ## Comandos
 - `cd api && npm run dev` inicia a API em http://localhost:3001

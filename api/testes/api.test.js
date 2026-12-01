@@ -4,7 +4,9 @@ import assert from 'node:assert/strict'
 import { execSync } from 'node:child_process'
 import request from 'supertest'
 
-process.env.DB_NOME = 'studio_teste'
+// Banco separado para os testes
+if (process.env.DB_CLIENTE === 'postgres') process.env.DATABASE_URL = process.env.DATABASE_URL_TESTE
+else process.env.DB_NOME = 'studio_teste'
 execSync('node src/db/criar.js', { env: process.env })
 const { app } = await import('../src/app.js')
 const { db } = await import('../src/db/conexao.js')
