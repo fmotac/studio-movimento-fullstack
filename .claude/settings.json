@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run dev)",
+      "Bash(npm run build)",
+      "Bash(npm run lint)",
+      "Bash(npm test)",
+      "Bash(npm run db:criar)"
+    ],
+    "deny": [
+      "Read(./api/.env)",
+      "Read(./web/.env)"
+    ]
+  }
+}
